@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>ANOVA à un facteur : cours, vidéos, exercices et quiz</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Comprendre l’analyse de la variance à un facteur (Montgomery, chapitre 3) : cours, vidéos, exercices corrigés en détail et quiz.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧪</text></svg>">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f6fc;--card:#fff;--ink:#111a3b;--mute:#5a6286;--line:#d8dcf0;--acc:#4338ca;--on:#fff;--ok:#0f8a5c;--ko:#c93a3a;--hero:#111a3b;--g0:#e4572e;--g1:#0f9d8e;--g2:#e0a100;--g3:#6d63ff}
+@media(prefers-color-scheme:dark){:root{--bg:#0b0f24;--card:#151b3b;--ink:#eef0ff;--mute:#9aa2cf;--line:#29315f;--acc:#8b86ff;--on:#0b0f24;--ok:#38d39a;--ko:#ff7b7b;--hero:#060917}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif}
+h1,h2,h3{font-family:"Bricolage Grotesque",system-ui,sans-serif;line-height:1.1;letter-spacing:-.02em}
+h1{font-size:clamp(2.4rem,8vw,4.6rem);font-weight:800;margin:0 0 14px}
+h2{font-size:clamp(1.7rem,4vw,2.3rem);font-weight:800;margin:0 0 14px}
+h3{font-size:1.25rem;margin:22px 0 8px}
+button{font:inherit;color:inherit;cursor:pointer}
+a{color:var(--acc)}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+/* barre du haut */
+.top{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:14px;padding:10px 16px;background:var(--bg);border-bottom:1px solid var(--line)}
+.burger{width:46px;height:46px;border:2px solid var(--line);border-radius:12px;background:var(--card);display:grid;place-content:center;gap:5px}
+.burger i{display:block;width:22px;height:3px;border-radius:2px;background:var(--ink);transition:transform .3s,opacity .3s}
+.burger[aria-expanded=true] i:nth-child(1){transform:translateY(8px) rotate(45deg)}
+.burger[aria-expanded=true] i:nth-child(2){opacity:0}
+.burger[aria-expanded=true] i:nth-child(3){transform:translateY(-8px) rotate(-45deg)}
+.brand{font:800 1.2rem "Bricolage Grotesque",system-ui,sans-serif}
+.crumb{margin-left:auto;color:var(--mute);font-size:.95rem}
+/* menu */
+.drawer{position:fixed;inset:0 auto 0 0;width:min(320px,86vw);z-index:40;background:var(--card);border-right:1px solid var(--line);padding:76px 18px 18px;transform:translateX(-102%);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.drawer.open{transform:none;box-shadow:0 0 60px rgba(0,0,0,.35)}
+.drawer a{display:block;padding:14px 16px;border-radius:14px;text-decoration:none;color:var(--ink);font-weight:600;margin-bottom:6px}
+.drawer a small{display:block;color:var(--mute);font-weight:400;font-size:.85rem}
+.drawer a:hover,.drawer a.on{background:var(--acc);color:var(--on)}
+.drawer a:hover small,.drawer a.on small{color:inherit;opacity:.85}
+.veil{position:fixed;inset:0;z-index:35;background:rgba(5,8,25,.55);opacity:0;pointer-events:none;transition:opacity .3s}
+.veil.open{opacity:1;pointer-events:auto}
+/* pages */
+.page{display:none;max-width:980px;margin:0 auto;padding:34px 18px 80px}
+.page.on{display:block;animation:in .4s}
+@keyframes in{from{opacity:0;transform:translateY(10px)}}
+.hero{background:var(--hero);color:#eef0ff;max-width:none;padding:0}
+.hero .in{max-width:980px;margin:0 auto;padding:60px 18px 56px}
+.hero p{max-width:60ch;color:#b9c0ee;font-size:1.15rem}
+.hero .tag{display:inline-block;border:1px solid #3a4390;border-radius:99px;padding:4px 14px;margin-bottom:18px;color:#b9c0ee;font-size:.9rem}
+.dots{display:flex;gap:10px;margin:26px 0 0;flex-wrap:wrap}
+.dots span{width:22px;height:22px;border-radius:50%;transition:transform .5s cubic-bezier(.3,1.6,.5,1)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin:30px 0}
+.card{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:22px;text-align:left;transition:transform .2s,border-color .2s}
+.card:hover{transform:translateY(-5px);border-color:var(--acc)}
+.card b{display:block;font:800 1.35rem "Bricolage Grotesque",system-ui,sans-serif;margin:8px 0 4px}
+.card span{color:var(--mute)}
+.ico{font-size:2rem}
+.btn{display:inline-block;background:var(--acc);color:var(--on);border:0;border-radius:12px;padding:12px 20px;font-weight:700;text-decoration:none}
+.btn.alt{background:transparent;color:var(--ink);border:2px solid var(--line)}
+.sub{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 20px}
+.sub button{background:var(--card);border:2px solid var(--line);border-radius:99px;padding:7px 14px;font-weight:600;font-size:.92rem}
+.sub button.on{background:var(--acc);color:var(--on);border-color:var(--acc)}
+.sec{display:none}.sec.on{display:block;animation:in .3s}
+.box{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:16px 20px;margin:16px 0}
+.f{font:1.05rem/1.9 "Cambria Math",Cambria,Georgia,serif;background:var(--card);border-left:5px solid var(--acc);padding:10px 18px;margin:14px 0;border-radius:0 12px 12px 0;overflow-x:auto}
+.key{border-left:5px solid var(--g2)}
+table{border-collapse:collapse;width:100%;font-size:.95rem}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:center}
+th{background:var(--card)}
+.wrap{overflow-x:auto}
+input[type=range]{width:100%;accent-color:var(--acc)}
+input[type=text]{width:100%;padding:12px 14px;border:2px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font:inherit}
+.bars{display:flex;gap:14px;align-items:flex-end;height:150px;margin:14px 0;border-bottom:2px solid var(--line)}
+.bars div{flex:1;border-radius:10px 10px 0 0;transition:height .15s;text-align:center;font-size:.85rem;color:#fff;padding-top:4px}
+.verdict{padding:10px 14px;border-radius:12px;font-weight:700;background:var(--card);border:2px solid var(--line)}
+.verdict.y{border-color:var(--ok)}.verdict.n{border-color:var(--ko)}
+.vid{display:block;text-decoration:none;color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:14px;padding:14px 18px;margin:10px 0;transition:border-color .2s,transform .2s}
+.vid:hover{border-color:var(--acc);transform:translateX(5px)}
+.vid small{display:block;color:var(--mute)}
+.player{aspect-ratio:16/9;width:100%;border:0;border-radius:16px;margin-top:16px;background:#000}
+.step{display:none;border-left:4px solid var(--g1);padding:4px 0 4px 16px;margin:12px 0}
+.step.on{display:block;animation:in .3s}
+.opt{display:block;width:100%;text-align:left;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:13px 16px;margin:9px 0}
+.opt:hover:not(:disabled){border-color:var(--acc)}
+.opt.good{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 18%,var(--card))}
+.opt.bad{border-color:var(--ko);background:color-mix(in srgb,var(--ko) 18%,var(--card))}
+.prog{height:10px;background:var(--line);border-radius:5px;overflow:hidden;margin-bottom:18px}.prog i{display:block;height:100%;background:var(--acc);transition:width .4s}
+.big{font:800 4rem "Bricolage Grotesque",system-ui,sans-serif;margin:0}
+.note{color:var(--mute);font-size:.92rem}
+footer{text-align:center;color:var(--mute);padding:30px 18px;font-size:.9rem}
+.pbar{position:fixed;top:0;left:0;height:4px;width:0;background:linear-gradient(90deg,var(--g0),var(--g2),var(--g1),var(--g3));z-index:50;transition:width .6s}
+.lv{display:inline-block;border-radius:99px;padding:2px 12px;font-size:.8rem;font-weight:700;color:#fff;margin-bottom:6px}
+textarea{width:100%;min-height:120px;padding:12px;border:2px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font:1rem ui-monospace,monospace}
+select{padding:10px;border:2px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font:inherit}
+canvas#hc{width:100%;height:240px;display:block;margin-top:24px;cursor:ew-resize;touch-action:pan-y}
+#cf{position:fixed;inset:0;pointer-events:none;z-index:60}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:12px 0}
+.streak{float:right;font-weight:700}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin:12px 0}
+.tiles div{background:var(--card);border:2px solid var(--line);border-radius:12px;padding:8px 12px;color:var(--mute);font-size:.85rem}
+.tiles b{display:block;font:800 1.5rem "Bricolage Grotesque",system-ui,sans-serif;color:var(--ink)}
+.ex{border-left-width:7px}
+details summary{cursor:pointer}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="pbar" id="pbar"></div>
+
+<header class="top">
+<button class="burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="drawer"><i></i><i></i><i></i></button>
+<span class="brand">ANOVA Lab</span><span class="crumb" id="crumb">Accueil</span>
+</header>
+<div class="veil" id="veil"></div>
+<nav class="drawer" id="drawer" aria-label="Navigation">
+<a href="#accueil" data-p="accueil">Accueil<small>De quoi s’agit-il ?</small></a>
+<a href="#cours" data-p="cours">Cours<small>Les notions, étape par étape</small></a>
+<a href="#videos" data-p="videos">Vidéos<small>Regarder et comprendre</small></a>
+<a href="#exercices" data-p="exercices">Exercices<small>Corrigés détaillés pas à pas</small></a>
+<a href="#quiz" data-p="quiz">Quiz final<small>Teste ce que tu as retenu</small></a>
+<p class="note" id="ptxt" style="padding:0 16px"></p>
+</nav>
+
+<main>
+<!-- ACCUEIL -->
+<section class="page hero on" id="accueil"><div class="in">
+<span class="tag">Montgomery, Design and Analysis of Experiments, chapitre 3</span>
+<h1>Comparer plusieurs traitements sans se tromper</h1>
+<p>Quatre réglages de machine, trois engrais, cinq recettes : comment savoir si la différence observée est réelle ou si c’est le hasard ? L’analyse de la variance (ANOVA) répond à cette question. Ce site te guide du cours jusqu’au quiz.</p>
+<canvas id="hc" aria-label="Animation : quatre groupes de points qui se séparent selon la position de la souris"></canvas><p class="note" style="color:#9aa2cf">Passe la souris (ou le doigt) sur l’animation : plus les groupes se séparent, plus le signal l’emporte sur le bruit. Le F₀ affiché est calculé en direct sur ces points.</p>
+<div class="cards">
+<button class="card" data-go="cours"><span class="ico">📖</span><b>Consulter le cours</b><span>Modèle, décomposition, test F, Tukey, résidus.</span></button>
+<button class="card" data-go="videos"><span class="ico">▶️</span><b>Voir une vidéo</b><span>Des recherches ciblées, ou colle ta propre vidéo YouTube.</span></button>
+<button class="card" data-go="exercices"><span class="ico">✏️</span><b>Faire des exercices</b><span>Corrigés détaillés, révélés étape par étape.</span></button>
+</div>
+<a class="btn" href="#quiz">Aller directement au quiz</a>
+</div></section>
+
+<!-- COURS -->
+<section class="page" id="cours">
+<h2>Le cours</h2>
+<div class="sub" id="csub"></div>
+
+<div class="sec on" data-s="Le problème">
+<p>Au chapitre 2, on comparait <b>deux</b> traitements avec un test t. Ici on en compare <b>a</b> (4, 5, 10…) : c’est une <b>expérience à un facteur</b> avec a niveaux. On répète chaque niveau n fois (réplicats) et on randomise l’ordre des essais pour que les facteurs non contrôlés se répartissent au hasard.</p>
+<div class="box"><b>Exemple du livre : gravure plasma.</b> Un ingénieur teste 4 puissances RF (160, 180, 200, 220 W) avec 5 plaquettes par niveau, soit 20 essais. Il mesure la vitesse de gravure (Å/min).
+<div class="wrap"><table><tr><th>Puissance</th><th colspan="5">Vitesse de gravure</th><th>Moyenne</th></tr>
+<tr><td>160 W</td><td>575</td><td>542</td><td>530</td><td>539</td><td>570</td><td>551,2</td></tr>
+<tr><td>180 W</td><td>565</td><td>593</td><td>590</td><td>579</td><td>610</td><td>587,4</td></tr>
+<tr><td>200 W</td><td>600</td><td>651</td><td>610</td><td>637</td><td>629</td><td>625,4</td></tr>
+<tr><td>220 W</td><td>725</td><td>700</td><td>715</td><td>685</td><td>710</td><td>707,0</td></tr></table></div></div>
+<p>Les moyennes augmentent avec la puissance, mais les mesures varient aussi à l’intérieur d’un même niveau. La question : l’écart <i>entre</i> niveaux est-il plus grand que ce que le hasard produit <i>dans</i> un niveau ?</p>
+<div class="box"><b>Pourquoi pas plusieurs tests t ?</b> Avec a = 4 niveaux, il y a 6 paires à comparer. Si chaque test accepte 5 % de fausses alertes, la probabilité d’en déclencher au moins une atteint environ 1 − 0,95⁶ ≈ 26 %. L’ANOVA règle le problème avec un seul test global à 5 %.</div>
+<div class="box"><b>Vocabulaire à connaître</b><ul><li><b>Facteur</b> : la variable que l’on fait varier (la puissance RF).</li><li><b>Niveau ou traitement</b> : une valeur du facteur (160 W).</li><li><b>Réplicat</b> : une répétition du même traitement (une plaquette).</li><li><b>Réponse</b> : ce que l’on mesure (la vitesse de gravure).</li><li><b>Randomisation</b> : tirer l’ordre des essais au hasard pour neutraliser les facteurs cachés (température du jour, usure de l’outil).</li></ul></div>
+</div>
+
+<div class="sec" data-s="Le modèle">
+<p>Chaque mesure est décrite par :</p>
+<div class="f">y<sub>ij</sub> = μ + τ<sub>i</sub> + ε<sub>ij</sub> &nbsp; (i = 1…a, j = 1…n)</div>
+<p>μ est la moyenne générale, τ<sub>i</sub> l’<b>effet du traitement i</b> (avec Στ<sub>i</sub> = 0) et ε<sub>ij</sub> l’erreur aléatoire, supposée normale, de moyenne 0 et de variance σ² constante, et indépendante d’un essai à l’autre.</p>
+<p>Les hypothèses du test sont :</p>
+<div class="f">H₀ : τ₁ = τ₂ = … = τ<sub>a</sub> = 0 &nbsp; contre &nbsp; H₁ : au moins un τ<sub>i</sub> ≠ 0</div>
+<p class="note">Autrement dit, H₀ dit que tous les niveaux donnent la même moyenne.</p>
+<div class="box"><b>Traduction avec le plasma.</b> μ = 617,75 est la moyenne des 20 mesures. L’effet du niveau 160 W vaut τ₁ = 551,2 − 617,75 = −66,55 : à 160 W on grave en moyenne 66,55 Å/min de moins que la moyenne générale. On trouve de même τ₂ = −30,35, τ₃ = +7,65 et τ₄ = +89,25. Les quatre effets s’annulent (somme nulle).</div>
+<p>Pourquoi ces hypothèses sur ε ? La loi F du test n’existe que si les erreurs sont normales, de même variance et indépendantes. On vérifiera ces trois points plus loin avec les résidus.</p>
+</div>
+
+<div class="sec" data-s="Décomposition">
+<p>L’idée centrale : la variabilité totale se coupe en deux morceaux.</p>
+<div class="f key">SS<sub>T</sub> = SS<sub>Traitements</sub> + SS<sub>E</sub></div>
+<div class="f">SS<sub>Traitements</sub> = n · Σ (ȳ<sub>i.</sub> − ȳ<sub>..</sub>)² &nbsp; (variabilité <b>entre</b> groupes)<br>SS<sub>E</sub> = ΣΣ (y<sub>ij</sub> − ȳ<sub>i.</sub>)² &nbsp; (variabilité <b>dans</b> les groupes)</div>
+<p>Chaque somme de carrés se divise par ses degrés de liberté pour donner un <b>carré moyen</b> : MS<sub>Tr</sub> = SS<sub>Tr</sub> / (a − 1) et MS<sub>E</sub> = SS<sub>E</sub> / (N − a), avec N = a·n. MS<sub>E</sub> estime σ².</p>
+<div class="box"><b>L’intuition.</b> Imagine 20 élèves répartis en 4 classes. SS<sub>Tr</sub> mesure à quel point les moyennes des classes s’écartent de la moyenne de l’école. SS<sub>E</sub> mesure à quel point les élèves d’une même classe s’écartent de leur classe. Si les écarts entre classes sont grands comparés aux écarts dans les classes, la classe « compte » vraiment.</div>
+<div class="box"><b>Calcul sur le plasma.</b> ȳ<sub>..</sub> = 617,75. SS<sub>Tr</sub> = 5 × [(−66,55)² + (−30,35)² + 7,65² + 89,25²] = 5 × 13 374,11 = 66 870,55. SS<sub>E</sub> = 1 602,8 + 1 121,2 + 1 685,2 + 930 = 5 339,2 (une somme par niveau). SS<sub>T</sub> = 72 209,75.</div>
+<p><b>Pourquoi N − a degrés de liberté pour l’erreur ?</b> On a estimé a moyennes de groupe avec les N mesures : a informations sont « consommées », il en reste N − a pour estimer le bruit. De même a − 1 pour les traitements, car les a écarts à la moyenne générale se compensent.</p>
+<div class="box"><b>Essaie : éloigne les moyennes.</b> Le premier curseur règle l’écart entre les 4 moyennes de l’exemple, le second la dispersion à l’intérieur des groupes.
+<input type="range" id="gap" min="0" max="1.6" step="0.01" value="1" aria-label="Écart entre les moyennes"><input type="range" id="noi" min="0.4" max="2.5" step="0.05" value="1" aria-label="Dispersion dans les groupes">
+<div class="bars" id="bars"></div>
+<div class="verdict" id="vd"></div></div>
+</div>
+
+<div class="sec" data-s="Test F">
+<p>On compare le « signal » (entre groupes) au « bruit » (dans les groupes) :</p>
+<div class="f key">F₀ = MS<sub>Traitements</sub> / MS<sub>E</sub></div>
+<p>Si H₀ est vraie, F₀ suit la loi F à (a − 1) et (N − a) degrés de liberté. On <b>rejette H₀</b> si F₀ > F<sub>α ; a−1 ; N−a</sub> (ou si la valeur p est inférieure à α).</p>
+<div class="box"><b>Exemple gravure plasma</b> (a = 4, n = 5, N = 20)
+<div class="wrap"><table><tr><th>Source</th><th>SS</th><th>d.l.</th><th>MS</th><th>F₀</th></tr>
+<tr><td>Puissance RF</td><td>66 870,55</td><td>3</td><td>22 290,18</td><td>66,80</td></tr>
+<tr><td>Erreur</td><td>5 339,20</td><td>16</td><td>333,70</td><td></td></tr>
+<tr><td>Total</td><td>72 209,75</td><td>19</td><td></td><td></td></tr></table></div>
+<p>Comme F₀ = 66,80 dépasse F<sub>0,05 ; 3 ; 16</sub> = 3,24, on rejette H₀ : la puissance RF modifie bien la vitesse de gravure.</p></div>
+<div class="box"><b>Pourquoi ce rapport fonctionne.</b> MS<sub>E</sub> estime toujours σ². Si H₀ est vraie, MS<sub>Tr</sub> l’estime aussi, donc F₀ est proche de 1. Si H₀ est fausse, MS<sub>Tr</sub> est gonflé par les effets (son espérance vaut σ² + n·Στ<sub>i</sub>² / (a − 1)) et F₀ devient grand.</div>
+<div class="box"><b>La valeur p.</b> C’est la probabilité d’obtenir un F₀ au moins aussi grand si H₀ était vraie. Une valeur p inférieure à α (souvent 0,05) conduit à rejeter H₀. Pour le plasma, p est très inférieure à 0,0001.<br><b>Attention :</b> ne pas rejeter H₀ ne prouve pas que les moyennes sont égales, cela montre seulement que les données ne suffisent pas pour voir une différence.</div>
+<p>Autre indicateur utile : R² = SS<sub>Tr</sub> / SS<sub>T</sub>, la part de variabilité expliquée par le facteur. Pour le plasma, R² = 66 870,55 / 72 209,75 ≈ 0,93.</p>
+</div>
+
+<div class="sec" data-s="Comparaisons multiples">
+<p>Le test F dit qu’<i>au moins une</i> moyenne diffère, pas <i>lesquelles</i>. Il faut comparer les moyennes deux à deux, sans faire exploser le risque d’erreur global. Trois outils classiques :</p>
+<p><b>Tukey</b> : contrôle le risque global pour <i>toutes</i> les paires. Deux moyennes diffèrent si |ȳ<sub>i.</sub> − ȳ<sub>j.</sub>| > T<sub>α</sub> avec</p>
+<div class="f">T<sub>α</sub> = q<sub>α</sub>(a, f) · √(MS<sub>E</sub> / n) &nbsp; (f = N − a)</div>
+<p><b>LSD de Fisher</b> : plus puissant mais il ne contrôle pas le risque global. <b>Dunnett</b> : compare chaque traitement à un témoin.</p>
+<div class="box">Plasma : q<sub>0,05</sub>(4 ; 16) = 4,05 donc T = 4,05 · √(333,70 / 5) ≈ 33,09. Les six écarts de moyennes (de 36,2 à 155,8) dépassent 33,09 : toutes les puissances donnent des vitesses différentes.</div>
+<div class="box"><b>Pourquoi Tukey et pas des tests t.</b> Avec 4 niveaux, 6 tests t à 5 % donnent environ 26 % de risque global de fausse alerte. Tukey garde ce risque à 5 % pour l’ensemble des paires.</div>
+<div class="box"><b>Plasma, paire par paire.</b> 180 − 160 : 36,2 ; 200 − 160 : 74,2 ; 220 − 160 : 155,8 ; 200 − 180 : 38,0 ; 220 − 180 : 119,6 ; 220 − 200 : 81,6. Seuil : 33,09. Toutes les paires le dépassent.</div>
+<p><b>LSD de Fisher :</b> LSD = t<sub>α/2 ; N−a</sub> · √(2·MS<sub>E</sub> / n). On ne l’utilise qu’après un test F significatif, et il reste plus « généreux » que Tukey.</p>
+</div>
+
+<div class="sec" data-s="Vérifier le modèle">
+<p>Le test F n’est fiable que si les hypothèses tiennent. On les vérifie avec les <b>résidus</b> e<sub>ij</sub> = y<sub>ij</sub> − ȳ<sub>i.</sub> :</p>
+<div class="box"><b>Normalité</b> : graphique de probabilité normale des résidus, les points doivent suivre une droite.<br><b>Variance constante</b> : résidus contre valeurs prédites, on veut un nuage sans forme. Un entonnoir signale une variance qui change.<br><b>Indépendance</b> : résidus contre l’ordre des essais, aucune tendance.</div>
+<p>Pour tester l’égalité des variances, on utilise le <b>test de Bartlett</b>. Si la variance augmente avec la moyenne, une <b>transformation</b> (√y ou log y, par exemple) la stabilise. L’ANOVA est assez robuste à un léger écart de normalité quand les groupes ont la même taille.</p>
+<div class="box"><b>Que faire si une hypothèse échoue ?</b><ul><li>Variance non constante : transformer la réponse (log y si l’écart type grandit avec la moyenne, √y pour des comptages).</li><li>Normalité douteuse avec de petits échantillons : test non paramétrique de Kruskal-Wallis.</li><li>Dépendance dans le temps : revoir la randomisation et le plan d’expérience.</li></ul></div>
+</div>
+
+<div class="sec" data-s="Calculateur">
+<p>Entre tes propres données : <b>une ligne par traitement</b>, valeurs séparées par des espaces. Tout se recalcule à chaque frappe, avec le calcul détaillé à la demande. Les données de départ sont celles du plasma.</p>
+<textarea id="cin" spellcheck="false" aria-label="Données, une ligne par traitement">575 542 530 539 570
+565 593 590 579 610
+600 651 610 637 629
+725 700 715 685 710</textarea>
+<div id="cout"></div>
+</div>
+
+<div class="sec" data-s="Pièges courants">
+<div class="box"><ul><li><b>Confondre « rejeter H₀ » et « tout est différent ».</b> Le test F signale seulement qu’au moins une moyenne diffère.</li><li><b>Oublier la randomisation.</b> Sans elle, un facteur caché peut imiter un effet du traitement.</li><li><b>Multiplier les tests t.</b> Le risque global de fausse alerte grimpe vite.</li><li><b>Ignorer les résidus.</b> Un F₀ géant ne vaut rien si le modèle est faux.</li><li><b>Confondre significatif et important.</b> Avec beaucoup de données, une différence minuscule peut être significative : regarde aussi la taille de l’écart et R².</li></ul></div>
+</div>
+
+<div class="sec" data-s="À retenir">
+<div class="box"><ul><li>L’ANOVA compare a moyennes en même temps.</li><li>SS<sub>T</sub> = SS<sub>Traitements</sub> + SS<sub>E</sub>, puis F₀ = MS<sub>Tr</sub> / MS<sub>E</sub>.</li><li>F₀ grand : les différences entre groupes dépassent le bruit, on rejette H₀.</li><li>Après un rejet, on utilise Tukey (ou LSD, Dunnett) pour savoir quelles moyennes diffèrent.</li><li>Toujours contrôler les résidus.</li></ul></div>
+<a class="btn" href="#exercices">Passer aux exercices</a> <a class="btn alt" href="#videos">Voir une vidéo</a>
+</div>
+</section>
+
+<!-- VIDEOS -->
+<section class="page" id="videos">
+<h2>Vidéos</h2>
+<p>Voici la vidéo que j’ai choisie pour ce chapitre. D’après sa description, elle explique l’ANOVA à un facteur en opposant la variabilité entre les groupes à la variabilité dans les groupes, ce qui est exactement l’idée centrale du cours.</p>
+<iframe class="player" id="vmain" loading="lazy" src="https://www.youtube-nocookie.com/embed/0Vj2V2qRU10" title="Hypothesis testing with ANOVA (vidéo YouTube)" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; encrypted-media; picture-in-picture" allowfullscreen></iframe>
+<p class="row"><a class="btn alt" href="https://www.youtube.com/watch?v=0Vj2V2qRU10" target="_blank" rel="noopener">Ouvrir sur YouTube</a><span class="note">Vidéo en anglais : active les sous-titres dans le lecteur s’ils sont proposés.</span></p>
+<p class="note">Un message « This content is blocked » vient de l’endroit où la page est ouverte (aperçu, éditeur ou navigateur restreint), pas de la vidéo. Sur le site publié avec GitHub Pages, le lecteur s’affiche normalement.</p>
+<div class="box"><b>Pendant que tu regardes, repère :</b><ul><li>la variabilité entre groupes (SS<sub>Tr</sub>) et celle dans les groupes (SS<sub>E</sub>) ;</li><li>le rapport F₀ = MS<sub>Tr</sub> / MS<sub>E</sub> ;</li><li>la règle de décision : comparer F₀ à la valeur critique.</li></ul></div>
+<h3>Chercher d’autres vidéos</h3>
+<p>Ces recherches s’ouvrent sur YouTube.</p>
+<div id="vlinks"></div>
+<h3>Regarder une autre vidéo ici</h3>
+<input type="text" id="vurl" placeholder="Colle un lien YouTube puis appuie sur Entrée" aria-label="Lien YouTube">
+<p class="note" id="vmsg"></p>
+<div id="vplay"></div>
+<p><a class="btn" href="#exercices">Continuer vers les exercices</a></p>
+</section>
+
+<!-- EXERCICES -->
+<section class="page" id="exercices">
+<h2>Exercices corrigés</h2>
+<p>Six exercices classés <b>du plus simple au plus difficile</b>. Essaie d’abord seul(e), puis déroule le corrigé étape par étape. Chaque corrigé terminé fait avancer ta progression.</p>
+<div id="exlist"></div>
+<h2 style="margin-top:40px">Atelier d’entraînement sans fin</h2>
+<p>Un nouvel exercice aux données tirées au hasard à chaque clic. Entre ton F₀, vérifie, puis déroule le corrigé calculé pour <i>tes</i> données.</p>
+<div class="row"><select id="glv" aria-label="Niveau"><option value="1">Niveau 1 : très facile</option><option value="2">Niveau 2 : facile</option><option value="3">Niveau 3 : moyen</option><option value="4">Niveau 4 : difficile</option><option value="5">Niveau 5 : très difficile</option></select><button class="btn" id="gnew">Nouvel exercice</button></div>
+<div class="box" id="gbox"></div>
+<p><a class="btn" href="#quiz">Passer au quiz final</a></p>
+</section>
+
+<!-- QUIZ -->
+<section class="page" id="quiz">
+<h2>Quiz final</h2>
+<div id="qbox"></div>
+</section>
+</main>
+<footer>Contenu pédagogique inspiré du chapitre 3 de Montgomery, <i>Design and Analysis of Experiments</i> (8e éd.). Exercices originaux.</footer>
+
+<script>
+(function(){
+var $=function(s){return document.querySelector(s)},$$=function(s){return Array.prototype.slice.call(document.querySelectorAll(s))};
+var NAMES={accueil:"Accueil",cours:"Cours",videos:"Vidéos",exercices:"Exercices",quiz:"Quiz final"};
+/* navigation */
+function menu(o){$("#drawer").classList.toggle("open",o);$("#veil").classList.toggle("open",o);$("#burger").setAttribute("aria-expanded",o)}
+$("#burger").onclick=function(){menu(!$("#drawer").classList.contains("open"))};
+$("#veil").onclick=function(){menu(false)};
+document.addEventListener("keydown",function(e){if(e.key==="Escape")menu(false)});
+function route(){
+ var h=(location.hash||"#accueil").slice(1);if(!NAMES[h])h="accueil";
+ $$(".page").forEach(function(p){p.classList.toggle("on",p.id===h)});
+ $$(".drawer a").forEach(function(a){a.classList.toggle("on",a.dataset.p===h)});
+ $("#crumb").textContent=NAMES[h];menu(false);window.scrollTo(0,0);
+ if(h!=="accueil"&&h!=="quiz")mark(h);if(h==="quiz"&&!Q.started)qmenu();
+}
+window.addEventListener("hashchange",route);
+$$("[data-go]").forEach(function(b){b.onclick=function(){location.hash="#"+b.dataset.go}});
+/* animation d'accueil */
+(function(){var c=$("#hc"),x=c.getContext("2d"),pts=[],sep=.5,tg=.5,hov=false,i,CC=["#ff7a50","#2dd4bf","#fbbf24","#8b86ff"],fc=fcrit(3,44);
+for(i=0;i<48;i++)pts.push({g:i%4,dx:Math.random()-.5,dy:Math.random()-.5,x:null,y:0});
+function size(){c.width=c.clientWidth;c.height=c.clientHeight}size();window.addEventListener("resize",size);
+c.addEventListener("pointermove",function(e){var r=c.getBoundingClientRect();tg=Math.max(0,Math.min(1,(e.clientX-r.left)/r.width));hov=true});
+c.addEventListener("pointerleave",function(){hov=false});
+function fr(t){if(!hov)tg=.5+.5*Math.sin(t/1700);sep+=(tg-sep)*.07;var w=c.width,h=c.height,G=[[],[],[],[]];x.clearRect(0,0,w,h);
+ pts.forEach(function(p){var ty=h/2+(p.g-1.5)*sep*h*.3+p.dy*h*.34,tx=w*(.14+.24*p.g)+p.dx*w*.16;if(p.x===null){p.x=tx;p.y=ty}p.x+=(tx-p.x)*.1;p.y+=(ty-p.y)*.1;G[p.g].push(ty);x.fillStyle=CC[p.g];x.beginPath();x.arc(p.x,p.y,6,0,7);x.fill()});
+ for(var g=0;g<4;g++){var my=avg(G[g]);x.strokeStyle=CC[g];x.lineWidth=4;x.beginPath();x.moveTo(w*(.14+.24*g)-w*.1,my);x.lineTo(w*(.14+.24*g)+w*.1,my);x.stroke()}
+ var F=anova(G).F;x.fillStyle="#eef0ff";x.font="700 18px system-ui,sans-serif";x.fillText("F₀ = "+fm(F,1)+(F>fc?"  H₀ rejetée":"  H₀ conservée"),12,26);requestAnimationFrame(fr)}
+requestAnimationFrame(fr)})();
+/* cours : sous-onglets */
+$$(".sec").forEach(function(s,i){var b=document.createElement("button");b.textContent=s.dataset.s;if(!i)b.className="on";b.onclick=function(){$$("#csub button").forEach(function(x){x.classList.remove("on")});b.classList.add("on");$$(".sec").forEach(function(x){x.classList.toggle("on",x===s)})};$("#csub").appendChild(b)});
+/* démo moyennes */
+var M=[551.2,587.4,625.4,707.0],GM=617.75,BC=["#e4572e","#0f9d8e","#e0a100","#6d63ff"];
+function demo(){
+ var s=+$("#gap").value,k=+$("#noi").value,F=s*s*66.80/(k*k);
+ $("#bars").innerHTML=M.map(function(m,i){var v=GM+s*(m-GM);return '<div style="height:'+Math.max(8,(v-400)/320*140)+'px;background:'+BC[i]+'">'+Math.round(v)+'</div>'}).join("");
+ var r=F>3.24;$("#vd").className="verdict "+(r?"y":"n");
+ $("#vd").textContent="F₀ = "+F.toLocaleString("fr",{maximumFractionDigits:2})+(r?" : supérieur à 3,24, on rejette H₀.":" : inférieur à 3,24, on ne rejette pas H₀.");
+}
+$("#gap").oninput=demo;$("#noi").oninput=demo;demo();
+/* vidéos */
+[["ANOVA à un facteur expliquée","anova une voie explication","Les bases : décomposition de la variance et test F"],["One-way ANOVA explained","one-way ANOVA explained step by step","Version anglaise, souvent très visuelle"],["Test de Tukey après ANOVA","test de Tukey comparaisons multiples ANOVA","Quelles moyennes diffèrent ?"],["Tukey HSD test","Tukey HSD post hoc test explained","Comparaisons multiples en détail"],["Hypothèses et résidus de l’ANOVA","ANOVA hypothèses normalité homogénéité variances résidus","Vérifier le modèle"],["Plans d’expériences, Montgomery","plans d’expériences Montgomery ANOVA cours","Cours complets sur le plan d’expériences"]].forEach(function(v){var a=document.createElement("a");a.className="vid";a.target="_blank";a.rel="noopener";a.href="https://www.youtube.com/results?search_query="+encodeURIComponent(v[1]);var b=document.createElement("b");b.textContent=v[0];var s=document.createElement("small");s.textContent=v[2];a.appendChild(b);a.appendChild(s);$("#vlinks").appendChild(a)});
+$("#vurl").onkeydown=function(e){if(e.key!=="Enter")return;
+ var m=this.value.match(/(?:v=|youtu\.be\/|embed\/|shorts\/)([A-Za-z0-9_-]{11})/);
+ if(!m){$("#vmsg").textContent="Lien non reconnu. Colle l’adresse complète d’une vidéo YouTube.";return}
+ $("#vmsg").textContent="";$("#vplay").innerHTML='<iframe class="player" src="https://www.youtube-nocookie.com/embed/'+m[1]+'" title="Vidéo YouTube" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer;encrypted-media;picture-in-picture" allowfullscreen></iframe>'};
+/* outils math */
+function avg(a){return a.reduce(function(s,v){return s+v},0)/a.length}
+function fm(x,d){return x.toLocaleString("fr",{maximumFractionDigits:d==null?2:d})}
+function rnd(a,b){return a+Math.floor(Math.random()*(b-a+1))}
+function sh(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+function lg(x){var c=[76.18009172947146,-86.50532032941677,24.01409824083091,-1.231739572450155,0.001208650973866179,-0.000005395239384953],y=x,t=x+5.5,s=1.000000000190015;t-=(x+.5)*Math.log(t);for(var i=0;i<6;i++)s+=c[i]/++y;return -t+Math.log(2.5066282746310005*s/x)}
+function bc(x,a,b){var qab=a+b,qap=a+1,qam=a-1,c=1,d=1-qab*x/qap,h,m,m2,aa,del;if(Math.abs(d)<1e-30)d=1e-30;d=1/d;h=d;for(m=1;m<200;m++){m2=2*m;aa=m*(b-m)*x/((qam+m2)*(a+m2));d=1+aa*d;if(Math.abs(d)<1e-30)d=1e-30;c=1+aa/c;if(Math.abs(c)<1e-30)c=1e-30;d=1/d;h*=d*c;aa=-(a+m)*(qab+m)*x/((a+m2)*(qap+m2));d=1+aa*d;if(Math.abs(d)<1e-30)d=1e-30;c=1+aa/c;if(Math.abs(c)<1e-30)c=1e-30;d=1/d;del=d*c;h*=del;if(Math.abs(del-1)<3e-7)break}return h}
+function ib(x,a,b){if(x<=0)return 0;if(x>=1)return 1;var bt=Math.exp(lg(a+b)-lg(a)-lg(b)+a*Math.log(x)+b*Math.log(1-x));return x<(a+1)/(a+b+2)?bt*bc(x,a,b)/a:1-bt*bc(1-x,b,a)/b}
+function pF(F,d1,d2){return ib(d2/(d2+d1*F),d2/2,d1/2)}
+function fcrit(d1,d2){var lo=0,hi=200;for(var i=0;i<50;i++){var m=(lo+hi)/2;if(pF(m,d1,d2)>.05)lo=m;else hi=m}return (lo+hi)/2}
+var QT={5:[3.64,4.60,5.22,5.67,6.03],6:[3.46,4.34,4.90,5.30,5.63],7:[3.34,4.16,4.68,5.06,5.36],8:[3.26,4.04,4.53,4.89,5.17],9:[3.20,3.95,4.41,4.76,5.02],10:[3.15,3.88,4.33,4.65,4.91],12:[3.08,3.77,4.20,4.51,4.75],15:[3.01,3.67,4.08,4.37,4.59],20:[2.95,3.58,3.96,4.23,4.45],24:[2.92,3.53,3.90,4.17,4.37],30:[2.89,3.49,3.85,4.10,4.30],40:[2.86,3.44,3.79,4.04,4.23],60:[2.83,3.40,3.74,3.98,4.16],120:[2.80,3.36,3.68,3.92,4.10]};
+function qcrit(a,df){var k=null;Object.keys(QT).map(Number).sort(function(x,y){return x-y}).forEach(function(d){if(d<=df)k=d});return k&&a>=2&&a<=6?QT[k][a-2]:null}
+function anova(g){var N=0,t=0;g.forEach(function(r){N+=r.length;r.forEach(function(v){t+=v})});var gm=t/N,m=g.map(avg),sstr=0,sse=0;g.forEach(function(r,i){sstr+=r.length*Math.pow(m[i]-gm,2);r.forEach(function(v){sse+=Math.pow(v-m[i],2)})});var a=g.length,d1=a-1,d2=N-a;return{a:a,N:N,gm:gm,m:m,sstr:sstr,sse:sse,sst:sstr+sse,d1:d1,d2:d2,mstr:sstr/d1,mse:sse/d2,F:(sstr/d1)/(sse/d2)}}
+function steps(g,A){var L=function(i){return String.fromCharCode(65+i)},n=g.map(function(r){return r.length}),s=[];
+ s.push("<b>Moyennes des groupes.</b><br>"+g.map(function(r,i){return L(i)+" : ("+r.join(" + ")+") / "+r.length+" = "+fm(A.m[i])}).join("<br>"));
+ s.push("<b>Moyenne générale.</b> ȳ<sub>..</sub> = somme de toutes les mesures / N = "+fm(A.gm*A.N)+" / "+A.N+" = "+fm(A.gm,3));
+ s.push("<b>Somme des carrés entre groupes.</b> SS<sub>Tr</sub> = Σ n<sub>i</sub>(ȳ<sub>i.</sub> − ȳ<sub>..</sub>)² = "+g.map(function(r,i){return r.length+"×("+fm(A.m[i])+" − "+fm(A.gm)+")²"}).join(" + ")+" = "+fm(A.sstr));
+ s.push("<b>Somme des carrés dans les groupes.</b><br>"+g.map(function(r,i){var q=0;r.forEach(function(v){q+=Math.pow(v-A.m[i],2)});return L(i)+" : "+r.map(function(v){return "("+fm(v-A.m[i])+")²"}).join(" + ")+" = "+fm(q)}).join("<br>")+"<br>SS<sub>E</sub> = "+fm(A.sse)+" et SS<sub>T</sub> = SS<sub>Tr</sub> + SS<sub>E</sub> = "+fm(A.sst));
+ s.push("<b>Degrés de liberté.</b> Traitements : a − 1 = "+A.d1+". Erreur : N − a = "+A.N+" − "+A.a+" = "+A.d2+". Total : N − 1 = "+(A.N-1)+".");
+ s.push("<b>Carrés moyens.</b> MS<sub>Tr</sub> = "+fm(A.sstr)+" / "+A.d1+" = "+fm(A.mstr)+" ; MS<sub>E</sub> = "+fm(A.sse)+" / "+A.d2+" = "+fm(A.mse));
+ var fc=fcrit(A.d1,A.d2),r=A.F>fc;
+ s.push("<b>Statistique F et décision.</b> F₀ = "+fm(A.mstr)+" / "+fm(A.mse)+" = "+fm(A.F)+". Valeur critique F(0,05 ; "+A.d1+" ; "+A.d2+") ≈ "+fm(fc)+". "+(r?"F₀ est plus grand : on rejette H₀, au moins une moyenne diffère.":"F₀ est plus petit : on ne rejette pas H₀, rien ne prouve une différence."));
+ var q=qcrit(A.a,A.d2);
+ if(r&&q&&A.a>2){var t=[],i,j;for(i=0;i<A.a;i++)for(j=i+1;j<A.a;j++){var d=Math.abs(A.m[i]-A.m[j]),T=q*Math.sqrt(A.mse/2*(1/n[i]+1/n[j]));t.push(L(i)+" et "+L(j)+" : écart "+fm(d)+(d>T?" > ":" ≤ ")+fm(T)+(d>T?" : diffèrent":" : pas de différence nette"))}
+  s.push("<b>Comparaisons de Tukey.</b> q(0,05 ; "+A.a+" ; "+A.d2+") = "+q+" et T = q·√(MS<sub>E</sub>/n).<br>"+t.join("<br>"))}
+ return s}
+/* progression */
+var P=(function(){try{return JSON.parse(localStorage.getItem("anova-p"))||{}}catch(e){return {}}})();
+function mark(k){if(P[k])return;P[k]=1;try{localStorage.setItem("anova-p",JSON.stringify(P))}catch(e){}prog()}
+function prog(){var p=Math.min(100,Object.keys(P).length*10);$("#pbar").style.width=p+"%";$("#ptxt").textContent="Progression : "+p+" %"}
+function confetti(){if(window.matchMedia("(prefers-reduced-motion:reduce)").matches)return;var c=document.createElement("canvas");c.id="cf";c.width=innerWidth;c.height=innerHeight;document.body.appendChild(c);var x=c.getContext("2d"),p=[],i,t=0;for(i=0;i<130;i++)p.push({x:Math.random()*c.width,y:-Math.random()*c.height*.6,v:2+Math.random()*4,s:6+Math.random()*7,c:["#e4572e","#0f9d8e","#e0a100","#6d63ff"][i%4],r:Math.random()*6});(function f(){x.clearRect(0,0,c.width,c.height);p.forEach(function(q){q.y+=q.v;q.r+=.1;x.fillStyle=q.c;x.fillRect(q.x+Math.sin(q.r)*20,q.y,q.s,q.s*.6)});if(++t<230)requestAnimationFrame(f);else c.remove()})()}
+function stepper(list,host,done){host.textContent="";var n=0,b=document.createElement("button"),w=document.createElement("div");b.className="btn alt";b.textContent="Voir le corrigé détaillé (étape 1)";list.forEach(function(x){var p=document.createElement("div");p.className="step";p.innerHTML=x;w.appendChild(p)});b.onclick=function(){if(n<w.children.length)w.children[n++].classList.add("on");if(n>=w.children.length){b.disabled=true;b.textContent="Corrigé terminé";if(done)done()}else b.textContent="Étape suivante ("+n+"/"+w.children.length+")"};host.appendChild(b);host.appendChild(w)}
+/* calculateur */
+function calc(){
+ var g=$("#cin").value.split("\n").map(function(l){return l.split(/[\s;]+/).map(function(t){return parseFloat(t.replace(",","."))}).filter(function(v){return !isNaN(v)})}).filter(function(r){return r.length}),o=$("#cout");
+ if(g.length<2||g.some(function(r){return r.length<2})){o.innerHTML='<p class="note">Entre au moins 2 lignes de 2 valeurs.</p>';return}
+ var A=anova(g);if(!(A.mse>0)){o.innerHTML='<p class="note">La variance dans les groupes est nulle : ajoute de la dispersion.</p>';return}
+ var p=pF(A.F,A.d1,A.d2),fc=fcrit(A.d1,A.d2),mn=Math.min.apply(0,A.m),sp=Math.max(Math.max.apply(0,A.m)-mn,1e-9),r=A.F>fc;
+ o.innerHTML='<div class="tiles"><div><b>'+fm(A.F)+'</b>F₀</div><div><b>'+(p<1e-4?"< 0,0001":fm(p,4))+'</b>valeur p</div><div><b>'+fm(fc)+'</b>F critique à 5 %</div><div><b>'+fm(A.sstr/A.sst*100,1)+' %</b>R²</div></div><div class="bars">'+A.m.map(function(m,i){return '<div style="height:'+(34+(m-mn)/sp*100)+'px;background:'+BC[i%4]+'">'+String.fromCharCode(65+i)+' : '+fm(m)+'</div>'}).join("")+'</div><div class="verdict '+(r?"y":"n")+'">'+(r?"F₀ dépasse la valeur critique : on rejette H₀, au moins une moyenne diffère.":"F₀ reste sous la valeur critique : on ne rejette pas H₀.")+'</div><div class="wrap"><table><tr><th>Source</th><th>SS</th><th>d.l.</th><th>MS</th><th>F₀</th></tr><tr><td>Traitements</td><td>'+fm(A.sstr)+'</td><td>'+A.d1+'</td><td>'+fm(A.mstr)+'</td><td>'+fm(A.F)+'</td></tr><tr><td>Erreur</td><td>'+fm(A.sse)+'</td><td>'+A.d2+'</td><td>'+fm(A.mse)+'</td><td></td></tr><tr><td>Total</td><td>'+fm(A.sst)+'</td><td>'+(A.N-1)+'</td><td></td><td></td></tr></table></div><details class="box"><summary><b>Voir le calcul détaillé</b></summary><div id="cst"></div></details>';
+ $("#cst").innerHTML=steps(g,A).map(function(x){return '<div class="step on">'+x+'</div>'}).join("")}
+$("#cin").oninput=calc;calc();
+/* exercices progressifs */
+var LVN=["","Très facile","Facile","Moyen","Difficile","Très difficile"],LC=["","#0f9d8e","#3b9a3b","#c98a00","#e4572e","#b3261e"];
+var EX=[
+{l:1,t:"Lire un énoncé : a, n, N et degrés de liberté",q:"Une usine compare 5 fournisseurs de fil. Pour chacun, 6 bobines sont testées dans un ordre tiré au hasard. On obtient MS<sub>Tr</sub> = 40 et MS<sub>E</sub> = 8. Donne a, n, N, les degrés de liberté et F₀, puis conclus (F<sub>0,05 ; 4 ; 25</sub> = 2,76).",
+ s:["<b>Repérer le facteur.</b> Le facteur est le fournisseur ; ses niveaux (les traitements) sont les 5 fournisseurs, donc a = 5. Chaque niveau reçoit 6 bobines : n = 6 réplicats. L’ordre tiré au hasard est la randomisation.","<b>Effectif total.</b> N = a × n = 5 × 6 = 30 mesures.","<b>Degrés de liberté des traitements.</b> On compare 5 moyennes : a − 1 = 4 (une fois la moyenne générale fixée, 4 écarts sont libres).","<b>Degrés de liberté de l’erreur.</b> N − a = 30 − 5 = 25. Contrôle : le total vaut N − 1 = 29 et 4 + 25 = 29.","<b>Statistique.</b> F₀ = MS<sub>Tr</sub> / MS<sub>E</sub> = 40 / 8 = 5. Le signal est 5 fois plus grand que le bruit.","<b>Décision.</b> 5 > 2,76 donc on rejette H₀ au seuil de 5 %.","<b>Interprétation.</b> Au moins un fournisseur a une moyenne différente. Le test ne dit pas lequel : il faudra une comparaison de Tukey."]},
+{l:2,t:"Compléter un tableau d’ANOVA",q:"a = 3 traitements, N = 18 mesures, SS<sub>Tr</sub> = 60 et SS<sub>E</sub> = 90. Complète le tableau, calcule F₀ (F<sub>0,05 ; 2 ; 15</sub> = 3,68), estime σ et donne R².",
+ s:["<b>Total.</b> SS<sub>T</sub> = SS<sub>Tr</sub> + SS<sub>E</sub> = 60 + 90 = 150.","<b>Degrés de liberté.</b> Traitements : 3 − 1 = 2. Erreur : 18 − 3 = 15. Total : 17.","<b>Carrés moyens.</b> MS<sub>Tr</sub> = 60 / 2 = 30 et MS<sub>E</sub> = 90 / 15 = 6.","<b>Statistique.</b> F₀ = 30 / 6 = 5.","<b>Décision.</b> 5 > 3,68 : on rejette H₀.","<b>Écart type.</b> MS<sub>E</sub> estime σ², donc σ̂ = √6 ≈ 2,45.","<b>R².</b> R² = SS<sub>Tr</sub> / SS<sub>T</sub> = 60 / 150 = 0,40 : le traitement explique 40 % de la variabilité totale."]},
+{l:3,t:"Une ANOVA complète à la main",q:"Trois réglages A, B, C d’une presse donnent (n = 4 pièces chacun) : A : 12, 14, 13, 15 ; B : 18, 17, 19, 18 ; C : 22, 20, 21, 23. Construis le tableau d’ANOVA et conclus à 5 % (F<sub>0,05 ; 2 ; 9</sub> = 4,26).",
+ s:["<b>Moyennes.</b> ȳ<sub>A</sub> = 54 / 4 = 13,5 ; ȳ<sub>B</sub> = 72 / 4 = 18 ; ȳ<sub>C</sub> = 86 / 4 = 21,5.","<b>Moyenne générale.</b> ȳ<sub>..</sub> = (54 + 72 + 86) / 12 = 212 / 12 ≈ 17,667.","<b>Écarts des moyennes à la moyenne générale.</b> 13,5 − 17,667 = −4,167 ; 18 − 17,667 = 0,333 ; 21,5 − 17,667 = 3,833. Leurs carrés : 17,361 ; 0,111 ; 14,694.","<b>SS entre groupes.</b> SS<sub>Tr</sub> = n × Σ carrés = 4 × (17,361 + 0,111 + 14,694) = 4 × 32,167 ≈ 128,67.","<b>SS dans les groupes.</b> A : (−1,5)² + 0,5² + (−0,5)² + 1,5² = 5 ; B : 0 + (−1)² + 1² + 0 = 2 ; C : 0,5² + (−1,5)² + (−0,5)² + 1,5² = 5. Donc SS<sub>E</sub> = 12.","<b>Contrôle.</b> SS<sub>T</sub> = 128,67 + 12 = 140,67. En calculant directement Σ(y − 17,667)² sur les 12 valeurs, on retrouve 140,67 : le calcul est cohérent.","<b>Degrés de liberté et carrés moyens.</b> d.l. traitements = 2, d.l. erreur = 12 − 3 = 9. MS<sub>Tr</sub> = 128,67 / 2 = 64,33 ; MS<sub>E</sub> = 12 / 9 = 1,333.","<b>Décision.</b> F₀ = 64,33 / 1,333 ≈ 48,25 > 4,26 : on rejette H₀. Les trois réglages ne donnent pas la même moyenne."]},
+{l:4,t:"Comparaisons multiples de Tukey",q:"Avec les données de l’exercice précédent, quelles moyennes diffèrent ? On donne q<sub>0,05</sub>(3 ; 9) = 3,95. Explique aussi pourquoi on évite trois tests t.",
+ s:["<b>Pourquoi Tukey.</b> Le test F a dit qu’au moins une moyenne diffère. Trois tests t séparés à 5 % donneraient un risque global d’environ 1 − 0,95³ ≈ 14 % : Tukey le garde à 5 %.","<b>Seuil.</b> T = q × √(MS<sub>E</sub> / n) = 3,95 × √(1,333 / 4) = 3,95 × 0,577 ≈ 2,28.","<b>Écarts observés.</b> |B − A| = 18 − 13,5 = 4,5 ; |C − B| = 21,5 − 18 = 3,5 ; |C − A| = 21,5 − 13,5 = 8.","<b>Comparaison.</b> 4,5 > 2,28 ; 3,5 > 2,28 ; 8 > 2,28 : les trois paires dépassent le seuil.","<b>Conclusion.</b> Chaque réglage a une moyenne différente des autres, avec C > B > A. Si le but est de maximiser la réponse, C est le meilleur."]},
+{l:4,t:"Diagnostiquer les résidus",q:"Le graphique des résidus contre les valeurs prédites forme un entonnoir (la dispersion grandit avec la moyenne). Que conclure et que faire ?",
+ s:["<b>Lecture du graphique.</b> Les résidus devraient former un nuage sans forme. Un entonnoir montre que la variance augmente avec le niveau de la réponse.","<b>Hypothèse violée.</b> L’ANOVA suppose une variance σ² identique pour tous les traitements : ce n’est pas le cas ici.","<b>Confirmation.</b> On peut le vérifier avec le test de Bartlett sur les variances des groupes.","<b>Remède.</b> Appliquer une transformation stabilisant la variance : √y si la variance est proportionnelle à la moyenne (comptages), log y si c’est l’écart type qui l’est.","<b>Reprise.</b> Refaire l’ANOVA sur les données transformées, puis revérifier normalité, variance constante et indépendance avant de conclure.","<b>Si cela ne suffit pas.</b> Utiliser un test non paramétrique comme Kruskal-Wallis."]},
+{l:5,t:"Synthèse sur les données du livre",q:"Avec les données du plasma (tableau du cours) : retrouve SS<sub>E</sub>, F₀, R², σ̂ et la comparaison de Tukey (q<sub>0,05</sub>(4 ; 16) = 4,05).",
+ s:["<b>Moyennes.</b> 551,2 ; 587,4 ; 625,4 ; 707,0. Moyenne générale 617,75.","<b>Écarts du premier groupe.</b> 575, 542, 530, 539, 570 moins 551,2 donnent 23,8 ; −9,2 ; −21,2 ; −12,2 ; 18,8. Carrés : 566,44 + 84,64 + 449,44 + 148,84 + 353,44 = 1 602,8.","<b>SS<sub>E</sub>.</b> Même démarche pour les trois autres groupes : 1 121,2 ; 1 685,2 ; 930. SS<sub>E</sub> = 1 602,8 + 1 121,2 + 1 685,2 + 930 = 5 339,2.","<b>SS<sub>Tr</sub>.</b> Effets : −66,55 ; −30,35 ; 7,65 ; 89,25. Somme des carrés = 13 374,11. SS<sub>Tr</sub> = 5 × 13 374,11 = 66 870,55.","<b>Carrés moyens et F₀.</b> MS<sub>Tr</sub> = 66 870,55 / 3 = 22 290,18 ; MS<sub>E</sub> = 5 339,2 / 16 = 333,70. F₀ = 22 290,18 / 333,70 = 66,80 > 3,24 : H₀ rejetée.","<b>R² et σ̂.</b> R² = 66 870,55 / 72 209,75 ≈ 0,926 : 93 % de la variabilité vient de la puissance RF. σ̂ = √333,70 ≈ 18,27 Å/min.","<b>Tukey.</b> T = 4,05 × √(333,70 / 5) = 4,05 × 8,17 ≈ 33,09. Les écarts (36,2 ; 38,0 ; 74,2 ; 81,6 ; 119,6 ; 155,8) dépassent tous 33,09.","<b>Lecture pratique.</b> Chaque palier de puissance donne une vitesse distincte : on peut régler la puissance pour viser une vitesse de gravure cible, avec une incertitude de l’ordre de ±18 Å/min sur une plaquette."]}];
+EX.forEach(function(e,i){var d=document.createElement("div");d.className="box ex";d.style.borderLeftColor=LC[e.l];d.innerHTML='<span class="lv" style="background:'+LC[e.l]+'">Exercice '+(i+1)+' : '+LVN[e.l].toLowerCase()+'</span><h3 style="margin-top:0">'+e.t+'</h3><p>'+e.q+'</p><div class="h"></div>';stepper(e.s,d.querySelector(".h"),function(){mark("e"+i)});$("#exlist").appendChild(d)});
+/* atelier */
+var CFG=[0,[3,3],[3,4],[4,4],[4,5],[5,5]],G=null;
+function gen(){
+ var l=+$("#glv").value,a=CFG[l][0],n=CFG[l][1],base=rnd(10,40),sp=rnd(l<3?2:0,6),nz=l<3?2:3,g=[],i,j;
+ for(i=0;i<a;i++){var r=[],mu=base+i*sp;for(j=0;j<n;j++)r.push(mu+rnd(-nz,nz));g.push(r)}
+ var A=anova(g);if(!(A.mse>0))return gen();G={A:A};
+ $("#gbox").innerHTML='<span class="lv" style="background:'+LC[l]+'">Niveau '+l+' : '+LVN[l].toLowerCase()+'</span><p>'+a+' traitements, '+n+' mesures chacun. Calcule F₀ puis conclus à α = 0,05.</p><div class="wrap"><table>'+g.map(function(r,i){return '<tr><th>'+String.fromCharCode(65+i)+'</th><td>'+r.join('</td><td>')+'</td></tr>'}).join('')+'</table></div><div class="row"><input type="text" id="gin" inputmode="decimal" placeholder="Ton F₀" aria-label="Ton F₀" style="max-width:150px"><button class="btn" id="gchk">Vérifier</button></div><div id="gfb"></div><div id="gst"></div>';
+ $("#gchk").onclick=chk;$("#gin").onkeydown=function(e){if(e.key==="Enter")chk()};
+ stepper(steps(g,A),$("#gst"))}
+function chk(){var v=parseFloat($("#gin").value.replace(",",".")),F=G.A.F,fb=$("#gfb");if(isNaN(v)){fb.className="note";fb.textContent="Entre un nombre.";return}
+ var ok=Math.abs(v-F)<=0.03*Math.max(1,F)+0.01;fb.className="verdict "+(ok?"y":"n");fb.textContent=ok?"Correct ! F₀ ≈ "+fm(F)+". Tu peux dérouler le corrigé pour vérifier la conclusion.":"Pas tout à fait. Déroule le corrigé pour repérer l’écart, puis relance un exercice."}
+$("#gnew").onclick=gen;$("#glv").onchange=gen;gen();
+/* quiz */
+var BANK=[
+["Dans « on compare 4 recettes de béton », que sont les 4 recettes ?",["Les niveaux du facteur","Les réplicats","Les résidus","Les erreurs"],0,"Le facteur est le type de recette ; chaque recette est un niveau (un traitement)."],
+["Que représente n dans l’ANOVA équilibrée ?",["Le nombre de traitements","Le nombre de réplicats par traitement","Le nombre total de mesures","Les degrés de liberté"],1,"n est le nombre de répétitions de chaque traitement ; N = a × n."],
+["Dans y_ij = μ + τ_i + ε_ij, que représente τ_i ?",["L’erreur aléatoire","La moyenne générale","L’effet du traitement i","Le résidu"],2,"τ_i est l’écart de la moyenne du traitement i à la moyenne générale."],
+["Combien de degrés de liberté pour les traitements ?",["a","a − 1","N − a","N − 1"],1,"On compare a moyennes, donc a − 1 écarts indépendants."],
+["Que dit H₀ en ANOVA ?",["Au moins une moyenne diffère","Toutes les moyennes sont égales","Les variances sont inégales","Les données sont normales"],1,"H₀ : τ₁ = … = τ_a = 0."],
+["Quelles hypothèses porte-t-on sur les erreurs ε_ij ?",["Normales, indépendantes, de variance constante","Toutes positives","Égales entre elles","Proportionnelles à la moyenne"],0,"La loi F du test repose sur ces trois hypothèses."],
+["Que mesure MS_E ?",["L’effet des traitements","Une estimation de σ²","La moyenne générale","Le nombre de réplicats"],1,"MS_E = SS_E / (N − a) estime la variance d’erreur σ²."],
+["Pourquoi randomise-t-on l’ordre des essais ?",["Pour réduire le nombre d’essais","Pour répartir au hasard l’effet des facteurs non contrôlés","Pour augmenter la moyenne","Pour éviter de calculer MS_E"],1,"Sans randomisation, un facteur caché pourrait favoriser systématiquement un traitement."],
+["Si H₀ est vraie, F₀ est en moyenne proche de…",["0","1","a","N"],1,"MS_Tr et MS_E estiment alors toutes deux σ², donc leur rapport est voisin de 1."],
+["Plus F₀ est grand, plus…",["Le bruit domine","Les différences entre groupes dominent le bruit","Les données sont normales","n est petit"],1,"F₀ compare la variabilité entre groupes à celle dans les groupes."],
+["Une valeur p inférieure à 0,05 conduit à…",["Ne pas rejeter H₀","Rejeter H₀ à 5 %","Doubler n","Changer de modèle"],1,"La valeur p est la probabilité d’un F₀ aussi extrême si H₀ était vraie."],
+["Ne pas rejeter H₀ signifie que…",["Les moyennes sont prouvées égales","Les données ne suffisent pas à montrer une différence","L’expérience est fausse","F₀ est négatif"],1,"L’absence de rejet n’est pas une preuve d’égalité."],
+["Pourquoi éviter de multiplier les tests t ?",["Ils sont trop lents","Le risque global de fausse alerte augmente","Ils exigent la normalité","Ils donnent F₀"],1,"Avec plusieurs tests à 5 %, la probabilité d’au moins une fausse alerte grimpe."],
+["Avec 3 tests t indépendants à 5 %, le risque global est d’environ…",["5 %","10 %","14 %","50 %"],2,"1 − 0,95³ ≈ 0,14."],
+["Que fait le test de Tukey ?",["Vérifie la normalité","Compare toutes les paires de moyennes avec un risque global contrôlé","Calcule SS_T","Remplace le test F"],1,"Le test F dit qu’une moyenne diffère, Tukey dit lesquelles."],
+["Le test de Dunnett compare…",["Toutes les paires","Chaque traitement à un témoin","Les variances","Les résidus entre eux"],1,"Dunnett est conçu pour les comparaisons à un groupe de contrôle."],
+["Un résidu e_ij vaut…",["y_ij − ȳ..","y_ij − ȳ_i.","ȳ_i. − ȳ..","MS_E"],1,"Le résidu est l’écart d’une mesure à la moyenne de son groupe."],
+["Le graphique de probabilité normale des résidus vérifie…",["La normalité","L’indépendance","L’égalité des moyennes","La randomisation"],0,"Des points alignés indiquent des erreurs à peu près normales."],
+["Les résidus tracés selon l’ordre des essais détectent…",["Une non-normalité","Une dépendance ou une dérive dans le temps","Une faute de calcul","Un manque de réplicats"],1,"Une tendance révèle que les essais ne sont pas indépendants."],
+["Le test de Bartlett vérifie…",["La normalité","L’égalité des variances","L’égalité des moyennes","L’indépendance"],1,"Il teste H₀ : σ₁² = … = σ_a²."],
+["Si l’écart type croît proportionnellement à la moyenne, on transforme y par…",["y²","log y","y + 1","1 / y²"],1,"Le logarithme stabilise une variance qui augmente avec le niveau de la réponse."],
+["Quelle alternative non paramétrique utilise-t-on si la normalité est douteuse ?",["Kruskal-Wallis","Bartlett","Tukey","Dunnett"],0,"Le test de Kruskal-Wallis remplace l’ANOVA à un facteur sur les rangs."],
+["Que mesure R² = SS_Tr / SS_T ?",["Le risque de première espèce","La part de variabilité expliquée par le facteur","Le nombre de réplicats","La valeur p"],1,"Plus R² est proche de 1, plus le facteur explique la réponse."],
+["Pourquoi augmenter n améliore-t-il le test ?",["Il augmente la puissance pour détecter un vrai effet","Il rend H₀ vraie","Il supprime les résidus","Il diminue a"],0,"Plus de réplicats réduisent le bruit sur les moyennes."],
+["Plasma : F₀ = 66,80 > 3,24. Quelle conclusion ?",["La puissance RF n’a pas d’effet","La puissance RF influence la vitesse de gravure","Les variances sont égales","Il faut refaire l’expérience"],1,"F₀ dépasse largement le seuil : on rejette H₀."],
+["Que contient l’alternative H₁ ?",["Tous les τ_i sont nuls","Au moins un τ_i est non nul","Tous les τ_i sont égaux à 1","Aucun effet n’est mesurable"],1,"H₁ est le contraire de H₀ : au moins un traitement diffère."]];
+function mk(q,c,d,w){var u=[c];d.forEach(function(x){x=Math.round(x*100)/100;if(u.indexOf(x)<0)u.push(x)});for(var k=1;u.length<4;k++){if(u.indexOf(c+k)<0)u.push(c+k)}return{q:q,o:u.slice(0,4).map(function(v,i){return{t:fm(v),c:i===0}}),w:w}}
+var GQ=[
+function(){var a=rnd(3,6),n=rnd(4,8);return mk("Une expérience compare "+a+" traitements avec "+n+" réplicats chacun. Combien de degrés de liberté pour l’erreur ?",a*n-a,[a*n-1,a-1,n-1,a*n],"N − a = "+a+" × "+n+" − "+a+" = "+(a*n-a)+".")},
+function(){var t=rnd(100,400),e=rnd(30,t-40);return mk("SS_T = "+t+" et SS_E = "+e+". Que vaut SS_Tr ?",t-e,[t+e,e,t/e],"SS_Tr = SS_T − SS_E = "+t+" − "+e+" = "+(t-e)+".")},
+function(){var m=rnd(20,90),e=rnd(2,10),F=Math.round(m/e*100)/100;return mk("MS_Tr = "+m+" et MS_E = "+e+". Que vaut F₀ ?",F,[e/m,m-e,m+e],"F₀ = MS_Tr / MS_E = "+m+" / "+e+" = "+fm(F)+".")},
+function(){var a=rnd(3,5),n=rnd(4,6),cr=Math.round(fcrit(a-1,a*n-a)*100)/100,F=Math.round((Math.random()<.5?cr*(.3+Math.random()*.5):cr*(1.3+Math.random()*1.5))*100)/100,r=F>cr;return{q:"Avec a = "+a+" et n = "+n+", on trouve F₀ = "+fm(F)+" ; la valeur critique à 5 % vaut "+fm(cr)+". Que conclut-on ?",o:[{t:"On rejette H₀",c:r},{t:"On ne rejette pas H₀",c:!r},{t:"Il faut doubler n avant de conclure",c:false},{t:"Le test est invalide",c:false}],w:"F₀ = "+fm(F)+(r?" dépasse ":" reste sous ")+fm(cr)+"."}},
+function(){var a=rnd(3,5),s=(a-1)*rnd(10,40);return mk("a = "+a+" traitements et SS_Tr = "+s+". Que vaut MS_Tr ?",s/(a-1),[s/a,s*(a-1),s-(a-1)],"MS_Tr = SS_Tr / (a − 1) = "+s+" / "+(a-1)+" = "+(s/(a-1))+".")}];
+var Q={started:false};
+function qmenu(){Q={started:false};$("#qbox").innerHTML='<div class="box"><h3 style="margin-top:0">Prêt(e) pour le quiz final ?</h3><p>'+BANK.length+' questions de cours, plus des questions chiffrées générées au hasard : chaque partie est différente.</p><div class="row"><label>Questions <select id="qn"><option>10</option><option selected>20</option><option>30</option></select></label><label>Ordre <select id="qo"><option value="p">Du simple au difficile</option><option value="m">Mélangé</option></select></label></div><button class="btn" id="qgo">Lancer le quiz</button></div>';$("#qgo").onclick=startQuiz}
+function startQuiz(){var N=+$("#qn").value,pr=$("#qo").value==="p",ng=Math.round(N*.3),ns=Math.min(N-ng,BANK.length),idx=sh(BANK.map(function(_,i){return i})).slice(0,ns),i;if(pr)idx.sort(function(x,y){return x-y});
+ var L=idx.map(function(i){var b=BANK[i];return{q:b[0],o:b[1].map(function(t,k){return{t:t,c:k===b[2]}}),w:b[3]}}),Gs=[];for(i=0;i<ng;i++)Gs.push(GQ[i%GQ.length]());
+ L=pr?L.concat(Gs):sh(L.concat(Gs));L.forEach(function(q){sh(q.o)});Q={started:true,i:0,sc:0,st:0,best:0,list:L,miss:[]};show()}
+function show(){var box=$("#qbox"),q=Q.list[Q.i];box.textContent="";if(!q){end();return}
+ var hd=document.createElement("div");hd.className="note";hd.innerHTML='<span class="streak">'+(Q.st>1?"🔥 série de "+Q.st:"")+'</span>Question '+(Q.i+1)+' sur '+Q.list.length+' · score '+Q.sc;box.appendChild(hd);
+ var pr=document.createElement("div");pr.className="prog";pr.style.marginTop="8px";pr.innerHTML='<i style="width:'+Q.i/Q.list.length*100+'%"></i>';box.appendChild(pr);
+ var h=document.createElement("h3");h.style.marginTop="0";h.textContent=q.q;box.appendChild(h);
+ var fb=document.createElement("div");fb.className="box";fb.hidden=true;
+ q.o.forEach(function(o){var b=document.createElement("button");b.className="opt";b.textContent=o.t;b.onclick=function(){
+  box.querySelectorAll(".opt").forEach(function(x,k){x.disabled=true;if(q.o[k].c)x.classList.add("good")});
+  if(o.c){Q.sc++;Q.st++;Q.best=Math.max(Q.best,Q.st)}else{b.classList.add("bad");Q.st=0;Q.miss.push({q:q.q,a:q.o.filter(function(z){return z.c})[0].t,w:q.w})}
+  fb.hidden=false;fb.textContent=(o.c?"Correct. ":"Pas tout à fait. ")+q.w;fb.appendChild(document.createElement("br"));
+  var n=document.createElement("button");n.className="btn";n.style.marginTop="10px";n.textContent=Q.i+1<Q.list.length?"Question suivante":"Voir mon score";n.onclick=function(){Q.i++;show()};fb.appendChild(n);n.focus()};box.appendChild(b)});
+ box.appendChild(fb)}
+function end(){var box=$("#qbox"),p=Math.round(Q.sc/Q.list.length*100);mark("q");if(p>=80)confetti();
+ box.innerHTML='<div class="box"><p class="big">'+Q.sc+' / '+Q.list.length+'</p><p>'+(p===100?"Sans faute, impressionnant !":p>=80?"Excellent travail !":p>=60?"Bien joué, encore un effort sur les points ci-dessous.":"Relis le cours et refais les exercices, puis retente.")+'</p><div class="tiles"><div><b>'+p+' %</b>de réussite</div><div><b>'+Q.best+'</b>meilleure série</div><div><b>'+Q.miss.length+'</b>à revoir</div></div></div>';
+ if(Q.miss.length){var d=document.createElement("div");d.className="box";var h=document.createElement("b");h.textContent="À revoir";d.appendChild(h);Q.miss.forEach(function(m){var x=document.createElement("p");x.textContent=m.q+" Réponse : "+m.a+". "+m.w;d.appendChild(x)});box.appendChild(d)}
+ var r=document.createElement("button");r.className="btn";r.textContent="Rejouer";r.onclick=qmenu;var c=document.createElement("a");c.className="btn alt";c.href="#cours";c.style.marginLeft="8px";c.textContent="Revoir le cours";box.appendChild(r);box.appendChild(c)}
+qmenu();prog();
+route();
+})();
+</script>
+</body>
+</html>
